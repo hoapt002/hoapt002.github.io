@@ -79,12 +79,18 @@
   @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } }
   .intro p { font-size: 16.5px; max-width: 560px; }
   .avatar {
-    width: 148px; height: 148px; border-radius: 44% 56% 52% 48% / 52% 44% 56% 48%;
+    width: 190px; height: 210px; position: relative; display: grid; place-items: center;
+  }
+  .avatar::before {
+    content: ""; position: absolute; left: 50%; top: 52%; width: 168px; height: 168px; translate: -50% -50%;
+    border-radius: 44% 56% 52% 48% / 52% 44% 56% 48%;
     background: linear-gradient(140deg, #ffc6d6, #ffe3a8 60%, #c9f0dc);
-    display: grid; place-items: center; position: relative;
-    font: 800 64px/1 "Baloo 2", sans-serif; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.08);
     animation: blob 7s ease-in-out infinite;
   }
+  .avatar-fallback { position: relative; font: 800 64px/1 "Baloo 2", sans-serif; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.08); }
+  .avatar canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; cursor: grab; touch-action: pan-y; }
+  .avatar.ready .avatar-fallback { display: none; }
+  .avatar .spark { z-index: 2; }
   @keyframes blob { 50% { border-radius: 56% 44% 46% 54% / 46% 56% 44% 54%; } }
   .spark { position: absolute; color: var(--butter-s); font-size: 22px; }
   .spark.a { top: -6px; right: 4px; } .spark.b { bottom: 10px; left: -12px; color: var(--pink-s); font-size: 16px; }
@@ -105,7 +111,10 @@
   .chip { font-size: 13px; padding: 3px 11px; border-radius: 999px; background: #fff; border: 1.5px solid var(--stroke); }
 
   /* Stats */
-  .big { font: 800 44px/1 "Baloo 2", sans-serif; color: var(--ink); margin: 6px 0 4px; }
+  .big { font: 800 44px/1 "Baloo 2", sans-serif; color: var(--ink); margin: 6px 0 10px; }
+  .big-unit { font-size: 20px; font-weight: 700; color: var(--muted); }
+  .section-title { font-size: 26px; margin: 18px 4px -2px; }
+  .section-title::after { content: " ✦"; color: var(--pink-s); font-size: 18px; }
   .now-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #3fbf7f; margin-right: 6px; box-shadow: 0 0 0 4px rgba(63,191,127,.2); }
 
   /* Projects */
@@ -134,7 +143,9 @@
     .edu { grid-template-columns: 1fr; }
     .card { padding: 24px 22px 22px; }
     .intro { grid-template-columns: 1fr; }
-    .avatar { width: 92px; height: 92px; font-size: 40px; order: -1; }
+    .avatar { width: 150px; height: 160px; order: -1; margin: -8px 0 -6px; }
+    .avatar::before { width: 128px; height: 128px; }
+    .section-title { margin: 12px 4px 0; }
     .intro h1 { font-size: 36px; }
     .big { font-size: 38px; }
   }
@@ -150,102 +161,109 @@
         <div>
           <p class="hi">Xin chào, mình là</p>
           <h1>Phan Thị Hoà <span class="wave">👋</span></h1>
-          <p>AI Engineer ở Hà Nội. Mình xây sản phẩm LLM chạy thật cho người dùng thật: chatbot RAG cho doanh nghiệp, app du lịch AI <b>Ondetour</b>, và bộ eval để mỗi lần đổi prompt không làm hỏng production.</p>
+          <p>Mình là AI Engineer tại Hà Nội, yêu thích việc ứng dụng AI để giải quyết các bài toán thực tế. Hiện mình tập trung phát triển chatbot RAG cho doanh nghiệp, ứng dụng hỗ trợ lập lịch trình du lịch <b>Ondetour</b> và xây dựng các công cụ đánh giá chất lượng đầu ra của LLM.</p>
           <div class="btns">
             <a class="btn primary" href="phan_thi_hoa_cv.pdf">Tải CV</a>
             <a class="btn" href="https://github.com/hoapt002">GitHub</a>
             <a class="btn" href="mailto:hoapt002@gmail.com">Email</a>
           </div>
         </div>
-        <div class="avatar" aria-hidden="true">H<span class="spark a">✦</span><span class="spark b">✦</span></div>
+        <div class="avatar" id="avatar" aria-hidden="true">
+          <span class="avatar-fallback">H</span>
+          <span class="spark a">✦</span><span class="spark b">✦</span>
+        </div>
       </div>
     </section>
 
     <section class="card lilac row-2">
-      <h2>Stack &amp; tools</h2>
-      <div class="group"><p class="label">Ngôn ngữ</p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Dart / Flutter</span><span class="chip">JavaScript</span></div></div>
+      <h2>Công nghệ &amp; công cụ</h2>
+      <div class="group"><p class="label">Ngôn ngữ lập trình</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Dart/Flutter</span><span class="chip">JavaScript</span></div></div>
       <div class="group"><p class="label">LLM &amp; RAG</p>
-        <div class="chips"><span class="chip">Structured output</span><span class="chip">RAG</span><span class="chip">LangGraph</span><span class="chip">pgvector</span><span class="chip">Guardrails</span><span class="chip">Prompt engineering</span></div></div>
-      <div class="group"><p class="label">Eval &amp; vận hành</p>
-        <div class="chips"><span class="chip">RAGAS</span><span class="chip">Langfuse</span><span class="chip">LLM Gateway</span><span class="chip">Prompt regression</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div></div>
+        <div class="chips"><span class="chip">Structured Output</span><span class="chip">RAG</span><span class="chip">LangGraph</span><span class="chip">pgvector</span><span class="chip">Guardrails</span><span class="chip">Prompt Engineering</span></div></div>
+      <div class="group"><p class="label">Đánh giá &amp; triển khai</p>
+        <div class="chips"><span class="chip">RAGAS</span><span class="chip">Langfuse</span><span class="chip">LLM Gateway</span><span class="chip">Prompt Regression</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div></div>
       <div class="group"><p class="label">Dữ liệu &amp; sản phẩm</p>
-        <div class="chips"><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">Metabase</span><span class="chip">A/B test</span><span class="chip">Retention</span></div></div>
+        <div class="chips"><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">Metabase</span><span class="chip">A/B Testing</span><span class="chip">Retention Analysis</span></div></div>
     </section>
 
     <section class="card butter">
       <p class="label">Ondetour</p>
-      <div class="big">20.000</div>
-      <p class="muted">người dùng trên iOS &amp; Android · 75% gợi ý AI được chấp nhận · CSAT 4,2/5</p>
+      <div class="big">20.000 <span class="big-unit">người dùng</span></div>
+      <p class="muted small">Có mặt trên cả iOS và Android, với 75% gợi ý từ AI được người dùng chấp nhận và mức độ hài lòng đạt 4,2/5.</p>
     </section>
 
     <section class="card mint">
-      <p class="label"><span class="now-dot"></span>Hiện tại</p>
+      <p class="label"><span class="now-dot"></span>Công việc hiện tại</p>
       <h3>AI Engineer · SaaS B2B</h3>
       <p class="muted small">07/2025 – nay · Nền tảng chăm sóc khách hàng</p>
-      <p class="small">Chatbot RAG ~3.000 hội thoại/ngày cho 12 doanh nghiệp, Faithfulness 0,90.</p>
+      <p class="small">Phát triển chatbot RAG phục vụ 12 doanh nghiệp, xử lý khoảng 3.000 cuộc hội thoại mỗi ngày, với chỉ số Faithfulness đạt 0,90.</p>
     </section>
+
+    <h2 class="section-title span-3">Dự án cá nhân</h2>
 
     <section class="card sky proj">
       <span class="badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.4" d="M19.8801 20.9401C18.9301 21.6401 17.6801 22.0001 16.1901 22.0001H7.81009C7.57009 22.0001 7.3301 21.9901 7.1001 21.9601L14.0001 15.0601L19.8801 20.9401Z" fill="currentColor"/><path opacity="0.4" d="M22.0001 7.8101V16.1901C22.0001 17.6801 21.6401 18.9301 20.9401 19.8801L15.0601 14.0001L21.9601 7.1001C21.9901 7.3301 22.0001 7.5701 22.0001 7.8101Z" fill="currentColor"/><path opacity="0.4" d="M15.06 14L20.94 19.88C20.65 20.3 20.3 20.65 19.88 20.94L14 15.06L7.10001 21.96C6.46001 21.92 5.88001 21.79 5.35001 21.59C3.21001 20.81 2 18.91 2 16.19V7.81C2 4.17 4.17 2 7.81 2H16.19C18.91 2 20.81 3.21 21.59 5.35C21.79 5.88 21.92 6.46 21.96 7.1L15.06 14Z" fill="currentColor"/><path d="M15.0601 14.0001L20.9401 19.8801C20.6501 20.3001 20.3001 20.6501 19.8801 20.9401L14.0001 15.0601L7.1001 21.9601C6.4601 21.9201 5.8801 21.7901 5.3501 21.5901L5.74008 21.2001L21.5901 5.3501C21.7901 5.8801 21.9201 6.4601 21.9601 7.1001L15.0601 14.0001Z" fill="currentColor"/><path d="M12.2398 7.92979C11.8598 6.27979 10.3998 5.53979 9.11981 5.52979C7.83981 5.52979 6.37981 6.26978 5.99981 7.91978C5.57981 9.74978 6.6998 11.2798 7.7098 12.2398C8.1098 12.6198 8.60981 12.7998 9.11981 12.7998C9.62981 12.7998 10.1298 12.6098 10.5298 12.2398C11.5398 11.2798 12.6598 9.74979 12.2398 7.92979ZM9.14981 9.48978C8.59981 9.48978 8.14981 9.03978 8.14981 8.48978C8.14981 7.93978 8.58981 7.48978 9.14981 7.48978H9.15982C9.70982 7.48978 10.1598 7.93978 10.1598 8.48978C10.1598 9.03978 9.69981 9.48978 9.14981 9.48978Z" fill="currentColor"/></svg></span>
       <h3>Ondetour</h3>
       <p class="small muted">Đồng sáng lập · Mobile &amp; AI Developer · 03/2024 – nay</p>
-      <p class="small">App lập lịch trình du lịch bằng LLM (Claude API, structured output) với Flutter, FastAPI, Firebase. Theo dõi completion 65%, D7 retention 25%.</p>
-      <div class="links"><a href="https://ondetour.app">ondetour.app ↗</a><a href="https://apps.apple.com/vn/app/ondetour-trip-plan-friends/id6775022752">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=app.ondetour">Google Play ↗</a></div>
+      <p class="small">Ứng dụng hỗ trợ người dùng lên lịch trình du lịch cá nhân hóa bằng AI, được phát triển với Flutter, FastAPI, Firebase và Claude API.</p>
+      <p class="small">Tỷ lệ hoàn thành lịch trình đạt 65%, tỷ lệ người dùng quay lại sau 7 ngày đạt 25%.</p>
+      <div class="links"><a href="https://ondetour.app">Website ↗</a><a href="https://apps.apple.com/vn/app/ondetour-trip-plan-friends/id6775022752">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=app.ondetour">Google Play ↗</a></div>
     </section>
 
     <section class="card pink proj">
       <span class="badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.4" d="M16.19 2H7.81C4.17 2 2 4.17 2 7.81V16.19C2 19.83 4.17 22 7.81 22H16.19C19.83 22 22 19.83 22 16.19V7.81C22 4.17 19.83 2 16.19 2Z" fill="currentColor"/><path d="M18.3096 8.87012C18.3096 9.28012 17.9796 9.62012 17.5596 9.62012H12.3096C11.8996 9.62012 11.5596 9.28012 11.5596 8.87012C11.5596 8.46012 11.8996 8.12012 12.3096 8.12012H17.5596C17.9796 8.12012 18.3096 8.46012 18.3096 8.87012Z" fill="currentColor"/><path d="M9.96957 7.90006L7.71957 10.1501C7.56957 10.3001 7.37957 10.3701 7.18957 10.3701C6.99957 10.3701 6.79957 10.3001 6.65957 10.1501L5.90957 9.40006C5.60957 9.11006 5.60957 8.63006 5.90957 8.34006C6.19957 8.05006 6.66957 8.05006 6.96957 8.34006L7.18957 8.56006L8.90957 6.84006C9.19957 6.55006 9.66957 6.55006 9.96957 6.84006C10.2596 7.13006 10.2596 7.61006 9.96957 7.90006Z" fill="currentColor"/><path d="M18.3096 15.8701C18.3096 16.2801 17.9796 16.6201 17.5596 16.6201H12.3096C11.8996 16.6201 11.5596 16.2801 11.5596 15.8701C11.5596 15.4601 11.8996 15.1201 12.3096 15.1201H17.5596C17.9796 15.1201 18.3096 15.4601 18.3096 15.8701Z" fill="currentColor"/><path d="M9.96957 14.9001L7.71957 17.1501C7.56957 17.3001 7.37957 17.3701 7.18957 17.3701C6.99957 17.3701 6.79957 17.3001 6.65957 17.1501L5.90957 16.4001C5.60957 16.1101 5.60957 15.6301 5.90957 15.3401C6.19957 15.0501 6.66957 15.0501 6.96957 15.3401L7.18957 15.5601L8.90957 13.8401C9.19957 13.5501 9.66957 13.5501 9.96957 13.8401C10.2596 14.1301 10.2596 14.6101 9.96957 14.9001Z" fill="currentColor"/></svg></span>
       <h3>ondetour-eval</h3>
-      <p class="small">Eval hồi quy cho 3 prompt AI tạo lịch trình: 155 tình huống (94 golden, 61 edge case gồm prompt injection, 8 ngôn ngữ), CI chặn khi dưới 98% đúng JSON Schema.</p>
-      <p class="result">Bắt được 4 lỗi đang chạy trên production; prompt v3 nâng tỷ lệ hợp lệ <b>87,7% → 99,4%</b>.</p>
+      <p class="small">Bộ công cụ đánh giá chất lượng đầu ra của AI khi tạo lịch trình du lịch, gồm 155 tình huống kiểm thử trên 3 prompt, bao gồm các trường hợp đặc biệt, prompt injection và 8 ngôn ngữ.</p>
+      <p class="small">Tích hợp kiểm thử tự động vào CI để đảm bảo tỷ lệ đầu ra đúng JSON Schema đạt tối thiểu 98%.</p>
+      <p class="result"><b>Kết quả:</b> Phát hiện 4 lỗi tồn tại trên môi trường production, đồng thời cải thiện tỷ lệ đầu ra hợp lệ từ <b>87,7%</b> lên <b>99,4%</b>.</p>
       <div class="links"><a href="https://github.com/hoapt002/ondetour-eval">GitHub ↗</a></div>
     </section>
 
     <section class="card mint proj">
       <span class="badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 9.08V6.25C9.59 6.25 9.25 5.91 9.25 5.5V3.25H7C2.59 3.25 1.25 4.59 1.25 9V9.5C1.25 9.91 1.59 10.25 2 10.25C2.96 10.25 3.75 11.04 3.75 12C3.75 12.96 2.96 13.75 2 13.75C1.59 13.75 1.25 14.09 1.25 14.5V15C1.25 19.41 2.59 20.75 7 20.75H9.25V18.5C9.25 18.09 9.59 17.75 10 17.75V14.92C9.59 14.92 9.25 14.58 9.25 14.17V9.83C9.25 9.42 9.59 9.08 10 9.08Z" fill="currentColor"/><path opacity="0.4" d="M20.25 12.5C20.25 13.46 21.04 14.25 22 14.25C22.41 14.25 22.75 14.59 22.75 15C22.75 19.41 21.41 20.75 17 20.75H10.75V18.5C10.75 18.09 10.41 17.75 10 17.75V14.92C10.41 14.92 10.75 14.58 10.75 14.17V9.83C10.75 9.42 10.41 9.08 10 9.08V6.25C10.41 6.25 10.75 5.91 10.75 5.5V3.25H17C21.41 3.25 22.75 4.59 22.75 9V10C22.75 10.41 22.41 10.75 22 10.75C21.04 10.75 20.25 11.54 20.25 12.5Z" fill="currentColor"/></svg></span>
       <h3>HubSpot AI Ticket Triage</h3>
-      <p class="small">Ticket vào qua webhook, LLM gán danh mục, độ ưu tiên, trích thông tin khách và tạo ticket trên HubSpot; ca rủi ro chuyển người duyệt. Giữ 10% xử lý tay làm baseline đo hiệu quả.</p>
-      <p class="result">Chạy thử: <b>2,8 s</b> trung vị, <b>$0,0016</b>/ticket, 6/9 ticket không cần người.</p>
+      <p class="small">Xây dựng workflow tự động phân loại yêu cầu hỗ trợ khách hàng bằng LLM, xác định mức độ ưu tiên, trích xuất thông tin và tạo ticket trên HubSpot.</p>
+      <p class="small">Các trường hợp có rủi ro được chuyển cho nhân viên kiểm tra. Duy trì 10% yêu cầu xử lý thủ công để đối chiếu hiệu quả.</p>
+      <p class="result"><b>Kết quả thử nghiệm:</b> Thời gian xử lý trung vị <b>2,8 giây</b>, chi phí <b>0,0016 USD</b>/ticket và 6/9 ticket được xử lý mà không cần can thiệp thủ công.</p>
       <div class="links"><a href="https://github.com/hoapt002/hubspot-ai-ticket-triage">GitHub ↗</a></div>
     </section>
 
     <section class="card cream span-2 row-2">
-      <h2>Kinh nghiệm</h2>
+      <h2>Kinh nghiệm làm việc</h2>
       <div class="job">
         <div class="job-head"><h3>AI Engineer · Công ty phần mềm SaaS B2B</h3><span class="when">07/2025 – nay</span></div>
         <ul class="small">
-          <li>Chatbot RAG nhiều lượt (FastAPI, LangGraph, PostgreSQL + pgvector) cho 12 khách hàng doanh nghiệp; Faithfulness 0,90, Answer Relevance 0,85 (RAGAS).</li>
-          <li>Định tuyến model qua LLM Gateway, giám sát bằng Langfuse: P95 dưới 5 giây, giảm 25% chi phí mỗi truy vấn sau A/B test 2 tuần.</li>
-          <li>Workflow API/Webhook phân loại ticket, tạo phiếu CRM: giảm 60% thời gian xử lý tay của đội CSKH 8 người.</li>
-          <li>CI/CD chạy eval hồi quy trước mỗi lần đổi prompt; cảnh báo khi Faithfulness giảm quá 3 điểm %.</li>
+          <li>Phát triển chatbot RAG hỗ trợ hội thoại nhiều lượt cho 12 khách hàng doanh nghiệp bằng FastAPI, LangGraph và PostgreSQL (pgvector). Kết quả đánh giá bằng RAGAS đạt Faithfulness 0,90 và Answer Relevance 0,85.</li>
+          <li>Tích hợp LLM Gateway để điều phối model và sử dụng Langfuse để theo dõi hiệu năng. Duy trì độ trễ P95 dưới 5 giây và giảm 25% chi phí mỗi truy vấn sau hai tuần A/B testing.</li>
+          <li>Xây dựng workflow tự động phân loại yêu cầu hỗ trợ và tạo ticket trên CRM, giúp đội ngũ CSKH gồm 8 người giảm 60% thời gian xử lý thủ công.</li>
+          <li>Tích hợp kiểm thử hồi quy vào CI/CD để đánh giá chất lượng sau mỗi lần cập nhật prompt, tự động cảnh báo khi chỉ số Faithfulness giảm quá 3 điểm phần trăm.</li>
         </ul>
       </div>
       <div class="job">
         <div class="job-head"><h3>Data Analyst Intern · Công ty thương mại điện tử</h3><span class="when">01/2025 – 06/2025</span></div>
         <ul class="small">
-          <li>Pipeline SQL/pandas thay 4 file Excel thủ công; dashboard retention và conversion trên Metabase cho 3 phòng ban.</li>
-          <li>Mô hình dự đoán khách rời bỏ (XGBoost, F1 0,78) để lọc danh sách ưu đãi giữ chân.</li>
+          <li>Sử dụng SQL và pandas để tự động hóa quy trình xử lý dữ liệu, thay thế 4 file Excel thủ công. Xây dựng dashboard theo dõi tỷ lệ giữ chân và chuyển đổi khách hàng trên Metabase cho 3 phòng ban.</li>
+          <li>Xây dựng mô hình dự đoán khả năng khách hàng rời bỏ bằng XGBoost (F1-score đạt 0,78), hỗ trợ xác định nhóm khách hàng cần triển khai chương trình giữ chân.</li>
         </ul>
       </div>
     </section>
 
     <section class="card butter contact">
-      <h2>Cùng làm nhé!</h2>
-      <p class="muted small">Mình đang ứng tuyển Chương trình Đào tạo Nhân tài AI Thực chiến 2026.</p>
+      <h2>Kết nối với mình!</h2>
+      <p class="muted small">Mình mong muốn được tham gia Chương trình Đào tạo Nhân tài AI Thực chiến 2026 để tiếp tục nâng cao năng lực kỹ thuật, học hỏi từ các chuyên gia và phát triển những sản phẩm AI có giá trị thực tế.</p>
       <a href="mailto:hoapt002@gmail.com">hoapt002@gmail.com</a>
       <a href="tel:+84984050802">0984 050 802</a>
       <a href="https://github.com/hoapt002">github.com/hoapt002</a>
       <p class="muted small" style="margin-top:8px">Hà Nội, Việt Nam</p>
     </section>
 
-
     <section class="card lilac">
       <h2>Chứng chỉ</h2>
       <ul class="small">
-        <li>Machine Learning Specialization · DeepLearning.AI (2024)</li>
-        <li>CS50P · HarvardX (2024)</li>
-        <li>Generative AI with LLMs · DeepLearning.AI/AWS (2025)</li>
+        <li>Machine Learning Specialization – DeepLearning.AI (2024)</li>
+        <li>CS50P: Introduction to Programming with Python – HarvardX (2024)</li>
+        <li>Generative AI with LLMs – DeepLearning.AI/AWS (2025)</li>
       </ul>
     </section>
 
@@ -254,11 +272,12 @@
         <div>
           <h2>Học vấn</h2>
           <h3>Đại học Kinh tế Quốc dân (NEU)</h3>
-          <p class="muted small">Cử nhân ngành Bất động sản · GPA 3,52/4 · Tốt nghiệp 2025</p>
+          <p class="muted small">Cử nhân ngành Bất động sản · GPA: 3,52/4<br>Tốt nghiệp năm 2025</p>
         </div>
-        <p class="small">Đề tài chuyên ngành: mô hình gợi ý bất động sản theo nhu cầu khách hàng (vị trí, ngân sách, tiện ích), chấm điểm độ phù hợp bằng content-based filtering. Môn liên quan: Kinh tế lượng, Thống kê kinh doanh, Phân tích dữ liệu.</p>
+        <p class="small"><b>Đề tài chuyên ngành:</b> Xây dựng mô hình gợi ý bất động sản dựa trên nhu cầu của khách hàng về vị trí, ngân sách và tiện ích, sử dụng phương pháp Content-based Filtering.</p>
       </div>
     </section>
+
   </div>
   <footer>© 2026 Phan Thị Hoà · khung thẻ từ <a href="https://github.com/Ladvace/astro-bento-portfolio">astro-bento-portfolio</a> (MIT)</footer>
 </main>
@@ -293,6 +312,120 @@
   });
   document.documentElement.classList.add('ns');
 })();
+</script>
+<script type="module">
+// Chibi 3D avatar built from primitives (three.js). Falls back to the "H" blob when WebGL or the CDN is unavailable.
+const host = document.getElementById('avatar');
+try {
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  camera.position.set(0, 0.15, 8.2);
+
+  // 3-step toon ramp
+  const ramp = new THREE.DataTexture(new Uint8Array([175, 175, 175, 255, 225, 225, 225, 255, 255, 255, 255, 255]), 3, 1);
+  ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+  const toon = (c) => new THREE.MeshToonMaterial({ color: c, gradientMap: ramp });
+  const flat = (c, o = 1) => new THREE.MeshBasicMaterial({ color: c, transparent: o < 1, opacity: o });
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2.5, 3, 4); scene.add(key);
+
+  const skin = toon(0xffd6c4), hairM = toon(0x4b2e2b), hoodie = toon(0xf4a7bf), white = flat(0xffffff);
+  const S = (r, w = 48, h = 32) => new THREE.SphereGeometry(r, w, h);
+
+  const root = new THREE.Group(); scene.add(root);
+  const head = new THREE.Group(); head.position.y = 0.55; root.add(head);
+
+  head.add(new THREE.Mesh(S(1), skin));
+  // ears
+  for (const x of [-1, 1]) { const e = new THREE.Mesh(S(0.18), skin); e.position.set(0.97 * x, -0.08, 0); e.scale.set(0.6, 1, 0.8); head.add(e); }
+  // hair cap, tilted back so the face shows
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(1.075, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.6), hairM);
+  cap.rotation.x = -0.42; head.add(cap);
+  // back hair
+  const back = new THREE.Mesh(S(1.08), hairM); back.position.set(0, -0.12, -0.18); back.scale.set(1, 0.95, 0.9); head.add(back);
+  // bangs
+  [[-0.5, 0.56, 0.72, 0.5], [-0.12, 0.66, 0.78, 0.1], [0.28, 0.62, 0.78, -0.25], [0.62, 0.5, 0.66, -0.55]].forEach(([x, y, z, rz]) => {
+    const b = new THREE.Mesh(S(0.36), hairM); b.position.set(x, y, z); b.scale.set(1.05, 0.62, 0.5); b.rotation.z = rz; head.add(b);
+  });
+  // buns + pink scrunchies
+  for (const x of [-1, 1]) {
+    const bun = new THREE.Mesh(S(0.36), hairM); bun.position.set(0.74 * x, 0.86, -0.08); head.add(bun);
+    const tie = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.07, 12, 24), hoodie);
+    tie.position.set(0.6 * x, 0.72, -0.05); tie.rotation.set(Math.PI / 2.4, 0, 0.75 * x); head.add(tie);
+  }
+  // eyes
+  const eyes = [];
+  for (const x of [-1, 1]) {
+    const g = new THREE.Group(); g.position.set(0.34 * x, -0.04, 0.9);
+    const e = new THREE.Mesh(S(0.13, 24, 16), flat(0x2b2230)); e.scale.set(0.85, 1.15, 0.45); g.add(e);
+    const hl = new THREE.Mesh(S(0.045, 12, 8), white); hl.position.set(0.04, 0.06, 0.06); g.add(hl);
+    const hl2 = new THREE.Mesh(S(0.022, 8, 6), white); hl2.position.set(-0.035, -0.05, 0.06); g.add(hl2);
+    g.lookAt(0.34 * x * 1.6, -0.04, 3); head.add(g); eyes.push(g);
+  }
+  // blush
+  for (const x of [-1, 1]) {
+    const c = new THREE.Mesh(new THREE.CircleGeometry(0.15, 24), flat(0xff8fab, 0.55));
+    c.position.set(0.56 * x, -0.27, 0.8); c.lookAt(0.56 * x * 2.2, -0.27 * 2.2, 0.8 * 2.2); c.scale.set(1.25, 0.8, 1); head.add(c);
+  }
+  // smile
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.022, 8, 20, Math.PI), flat(0x7a3446));
+  mouth.position.set(0, -0.3, 0.95); mouth.rotation.set(-0.3, 0, Math.PI); head.add(mouth);
+
+  // body: hoodie + hood ring
+  const body = new THREE.Mesh(S(1), hoodie); body.position.y = -1.05; body.scale.set(0.95, 0.78, 0.72); root.add(body);
+  const hood = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.13, 12, 32), hoodie); hood.position.set(0, -0.38, -0.05); hood.rotation.x = Math.PI / 2.15; root.add(hood);
+  for (const x of [-1, 1]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.36, 8), white); st.position.set(0.14 * x, -0.62, 0.62); st.rotation.x = 0.35; root.add(st); }
+
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  // look toward the pointer
+  let tx = 0, ty = 0;
+  addEventListener('pointermove', (e) => {
+    const r = host.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 500));
+    ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 500));
+  }, { passive: true });
+
+  let spin = 0, dragging = false, lastX = 0;
+  renderer.domElement.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; });
+  addEventListener('pointerup', () => { dragging = false; });
+  addEventListener('pointermove', (e) => { if (dragging) { spin += (e.clientX - lastX) * 0.02; lastX = e.clientX; } });
+
+  const clock = new THREE.Clock(); let nextBlink = 2;
+  function frame() {
+    const t = clock.getElapsedTime();
+    if (!dragging) spin *= 0.92;
+    root.rotation.y = spin + tx * 0.35;
+    head.rotation.y += ((tx * 0.35) - head.rotation.y) * 0.08;
+    head.rotation.x += ((ty * 0.25) - head.rotation.x) * 0.08;
+    if (!reduce) {
+      root.position.y = Math.sin(t * 1.6) * 0.06;
+      head.rotation.z = Math.sin(t * 0.9) * 0.05;
+      const dt = t - nextBlink; const k = dt > 0 && dt < 0.16 ? 0.12 : 1;
+      if (dt >= 0.16) nextBlink = t + 2.5 + Math.random() * 2.5;
+      eyes.forEach(g => g.scale.y = k);
+    }
+    renderer.render(scene, camera);
+    if (!reduce || dragging) requestAnimationFrame(frame);
+  }
+  frame();
+  if (reduce) addEventListener('pointermove', () => requestAnimationFrame(frame), { passive: true });
+  host.classList.add('ready');
+} catch (err) {
+  console.warn('3D avatar unavailable, using fallback', err);
+}
 </script>
 </body>
 </html>
