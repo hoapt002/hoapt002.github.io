@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phan Thị Hoà · AI Engineer</title>
+<meta name="description" content="Phan Thị Hoà – AI Engineer: RAG, LLM evaluation, LLMOps. Đồng sáng lập Ondetour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fff7ef; --dot: #f1dccb; --text: #3b2f3a; --muted: #7a6a76; --ink: #2b2230;
+    --pink: #ffe4ec;   --pink-s: #f19ab4;
+    --mint: #ddf4e8;   --mint-s: #72c39b;
+    --butter: #fff0c2; --butter-s: #e3b84a;
+    --lilac: #ece5ff;  --lilac-s: #a48fe6;
+    --sky: #dfeeff;    --sky-s: #7fb0e6;
+    --cream: #fffdf9;  --cream-s: #e9b9a0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--text);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+    font: 15.5px/1.6 "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  }
+  a { color: inherit; text-decoration-color: currentColor; text-underline-offset: 3px; }
+  h1, h2, h3, .display { font-family: "Baloo 2", "Be Vietnam Pro", sans-serif; color: var(--ink); }
+
+  .page { max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; }
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: 1 / -1; }
+  .edu { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px 32px; align-items: end; }
+  .edu h3 { margin-top: 4px; }
+  .row-2 { grid-row: span 2; }
+
+  /* Scalloped card: nine-slice frame from astro-bento-portfolio (MIT), recoloured per card. */
+  .card {
+    --fill: var(--cream); --stroke: var(--cream-s);
+    position: relative; padding: 30px 30px 28px; min-height: 120px;
+    background: var(--fill); border: 2.5px solid var(--stroke); border-radius: 26px;
+    transition: transform .18s ease;
+  }
+  .ns .card { background: none; border-color: transparent; }
+  .ns .card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    border: var(--ns-border, 44px) solid transparent;
+    border-image-source: var(--ns-image);
+    border-image-slice: var(--ns-slice, 44) fill;
+    border-image-repeat: stretch;
+  }
+  .card > * { position: relative; z-index: 1; }
+  .card:hover { transform: translateY(-3px) rotate(-.3deg); }
+  .pink   { --fill: var(--pink);   --stroke: var(--pink-s); }
+  .mint   { --fill: var(--mint);   --stroke: var(--mint-s); }
+  .butter { --fill: var(--butter); --stroke: var(--butter-s); }
+  .lilac  { --fill: var(--lilac);  --stroke: var(--lilac-s); }
+  .sky    { --fill: var(--sky);    --stroke: var(--sky-s); }
+
+  .label { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .card h2 { font-size: 24px; line-height: 1.2; margin: 0 0 8px; }
+  .card h3 { font-size: 20px; line-height: 1.25; margin: 0 0 6px; }
+  .card p { margin: 0 0 10px; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li { margin: 0 0 6px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+
+  /* Intro */
+  .intro { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+  .hi { font-size: 15px; color: var(--muted); margin: 0 0 2px; }
+  .intro h1 { font-size: 46px; line-height: 1.05; margin: 0 0 12px; }
+  .intro h1 .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out infinite; }
+  @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } }
+  .intro p { font-size: 16.5px; max-width: 560px; }
+  .avatar {
+    width: 148px; height: 148px; border-radius: 44% 56% 52% 48% / 52% 44% 56% 48%;
+    background: linear-gradient(140deg, #ffc6d6, #ffe3a8 60%, #c9f0dc);
+    display: grid; place-items: center; position: relative;
+    font: 800 64px/1 "Baloo 2", sans-serif; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.08);
+    animation: blob 7s ease-in-out infinite;
+  }
+  @keyframes blob { 50% { border-radius: 56% 44% 46% 54% / 46% 56% 44% 54%; } }
+  .spark { position: absolute; color: var(--butter-s); font-size: 22px; }
+  .spark.a { top: -6px; right: 4px; } .spark.b { bottom: 10px; left: -12px; color: var(--pink-s); font-size: 16px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px;
+    border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 600; font-size: 14.5px;
+    text-decoration: none; box-shadow: 0 3px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .btn.primary { background: #d9668b; color: #fff; }
+  .note { font-family: "Baloo 2", sans-serif; font-size: 15px; color: var(--pink-s); transform: rotate(-3deg); display: inline-block; margin-left: 6px; }
+
+  /* Stack */
+  .group { margin: 14px 0 0; }
+  .group .label { margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; padding: 3px 11px; border-radius: 999px; background: #fff; border: 1.5px solid var(--stroke); }
+
+  /* Stats */
+  .big { font: 800 44px/1 "Baloo 2", sans-serif; color: var(--ink); margin: 6px 0 4px; }
+  .now-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #3fbf7f; margin-right: 6px; box-shadow: 0 0 0 4px rgba(63,191,127,.2); }
+
+  /* Projects */
+  .proj { display: flex; flex-direction: column; }
+  .proj .result { margin: 10px 0 0; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.7); font-size: 14px; }
+  .proj .links { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-weight: 600; font-size: 14px; }
+  .badge { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: #fff; border: 2px solid var(--stroke); color: color-mix(in srgb, var(--stroke) 65%, #2b2230); margin-bottom: 14px; transform: rotate(-4deg); }
+
+  /* Timeline */
+  .job + .job { margin-top: 16px; padding-top: 16px; border-top: 2px dashed var(--stroke); }
+  .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .when { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+  .contact a { display: block; font-weight: 600; margin: 0 0 4px; }
+  footer { text-align: center; margin-top: 28px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .row-2 { grid-row: auto; }
+    .edu { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 40px; }
+    .bento { grid-template-columns: 1fr; gap: 12px; }
+    .span-2 { grid-column: auto; }
+    .edu { grid-template-columns: 1fr; }
+    .card { padding: 24px 22px 22px; }
+    .intro { grid-template-columns: 1fr; }
+    .avatar { width: 92px; height: 92px; font-size: 40px; order: -1; }
+    .intro h1 { font-size: 36px; }
+    .big { font-size: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="bento">
+
+    <section class="card pink span-2">
+      <div class="intro">
+        <div>
+          <p class="hi">Xin chào, mình là</p>
+          <h1>Phan Thị Hoà <span class="wave">👋</span></h1>
+          <p>AI Engineer ở Hà Nội. Mình xây sản phẩm LLM chạy thật cho người dùng thật: chatbot RAG cho doanh nghiệp, app du lịch AI <b>Ondetour</b>, và bộ eval để mỗi lần đổi prompt không làm hỏng production.</p>
+          <div class="btns">
+            <a class="btn primary" href="phan_thi_hoa_cv.pdf">Tải CV</a>
+            <a class="btn" href="https://github.com/hoapt002">GitHub</a>
+            <a class="btn" href="mailto:hoapt002@gmail.com">Email</a>
+          </div>
+        </div>
+        <div class="avatar" aria-hidden="true">H<span class="spark a">✦</span><span class="spark b">✦</span></div>
+      </div>
+    </section>
+
+    <section class="card lilac row-2">
+      <h2>Stack &amp; tools</h2>
+      <div class="group"><p class="label">Ngôn ngữ</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Dart / Flutter</span><span class="chip">JavaScript</span></div></div>
+      <div class="group"><p class="label">LLM &amp; RAG</p>
+        <div class="chips"><span class="chip">Structured output</span><span class="chip">RAG</span><span class="chip">LangGraph</span><span class="chip">pgvector</span><span class="chip">Guardrails</span><span class="chip">Prompt engineering</span></div></div>
+      <div class="group"><p class="label">Eval &amp; vận hành</p>
+        <div class="chips"><span class="chip">RAGAS</span><span class="chip">Langfuse</span><span class="chip">LLM Gateway</span><span class="chip">Prompt regression</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div></div>
+      <div class="group"><p class="label">Dữ liệu &amp; sản phẩm</p>
+        <div class="chips"><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">Metabase</span><span class="chip">A/B test</span><span class="chip">Retention</span></div></div>
+    </section>
+
+    <section class="card butter">
+      <p class="label">Ondetour</p>
+      <div class="big">20.000</div>
+      <p class="muted">người dùng trên iOS &amp; Android · 75% gợi ý AI được chấp nhận · CSAT 4,2/5</p>
+    </section>
+
+    <section class="card mint">
+      <p class="label"><span class="now-dot"></span>Hiện tại</p>
+      <h3>AI Engineer · SaaS B2B</h3>
+      <p class="muted small">07/2025 – nay · Nền tảng chăm sóc khách hàng</p>
+      <p class="small">Chatbot RAG ~3.000 hội thoại/ngày cho 12 doanh nghiệp, Faithfulness 0,90.</p>
+    </section>
+
+    <section class="card sky proj">
+      <span class="badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.4" d="M19.8801 20.9401C18.9301 21.6401 17.6801 22.0001 16.1901 22.0001H7.81009C7.57009 22.0001 7.3301 21.9901 7.1001 21.9601L14.0001 15.0601L19.8801 20.9401Z" fill="currentColor"/><path opacity="0.4" d="M22.0001 7.8101V16.1901C22.0001 17.6801 21.6401 18.9301 20.9401 19.8801L15.0601 14.0001L21.9601 7.1001C21.9901 7.3301 22.0001 7.5701 22.0001 7.8101Z" fill="currentColor"/><path opacity="0.4" d="M15.06 14L20.94 19.88C20.65 20.3 20.3 20.65 19.88 20.94L14 15.06L7.10001 21.96C6.46001 21.92 5.88001 21.79 5.35001 21.59C3.21001 20.81 2 18.91 2 16.19V7.81C2 4.17 4.17 2 7.81 2H16.19C18.91 2 20.81 3.21 21.59 5.35C21.79 5.88 21.92 6.46 21.96 7.1L15.06 14Z" fill="currentColor"/><path d="M15.0601 14.0001L20.9401 19.8801C20.6501 20.3001 20.3001 20.6501 19.8801 20.9401L14.0001 15.0601L7.1001 21.9601C6.4601 21.9201 5.8801 21.7901 5.3501 21.5901L5.74008 21.2001L21.5901 5.3501C21.7901 5.8801 21.9201 6.4601 21.9601 7.1001L15.0601 14.0001Z" fill="currentColor"/><path d="M12.2398 7.92979C11.8598 6.27979 10.3998 5.53979 9.11981 5.52979C7.83981 5.52979 6.37981 6.26978 5.99981 7.91978C5.57981 9.74978 6.6998 11.2798 7.7098 12.2398C8.1098 12.6198 8.60981 12.7998 9.11981 12.7998C9.62981 12.7998 10.1298 12.6098 10.5298 12.2398C11.5398 11.2798 12.6598 9.74979 12.2398 7.92979ZM9.14981 9.48978C8.59981 9.48978 8.14981 9.03978 8.14981 8.48978C8.14981 7.93978 8.58981 7.48978 9.14981 7.48978H9.15982C9.70982 7.48978 10.1598 7.93978 10.1598 8.48978C10.1598 9.03978 9.69981 9.48978 9.14981 9.48978Z" fill="currentColor"/></svg></span>
+      <h3>Ondetour</h3>
+      <p class="small muted">Đồng sáng lập · Mobile &amp; AI Developer · 03/2024 – nay</p>
+      <p class="small">App lập lịch trình du lịch bằng LLM (Claude API, structured output) với Flutter, FastAPI, Firebase. Theo dõi completion 65%, D7 retention 25%.</p>
+      <div class="links"><a href="https://ondetour.app">ondetour.app ↗</a><a href="https://apps.apple.com/vn/app/ondetour-trip-plan-friends/id6775022752">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=app.ondetour">Google Play ↗</a></div>
+    </section>
+
+    <section class="card pink proj">
+      <span class="badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.4" d="M16.19 2H7.81C4.17 2 2 4.17 2 7.81V16.19C2 19.83 4.17 22 7.81 22H16.19C19.83 22 22 19.83 22 16.19V7.81C22 4.17 19.83 2 16.19 2Z" fill="currentColor"/><path d="M18.3096 8.87012C18.3096 9.28012 17.9796 9.62012 17.5596 9.62012H12.3096C11.8996 9.62012 11.5596 9.28012 11.5596 8.87012C11.5596 8.46012 11.8996 8.12012 12.3096 8.12012H17.5596C17.9796 8.12012 18.3096 8.46012 18.3096 8.87012Z" fill="currentColor"/><path d="M9.96957 7.90006L7.71957 10.1501C7.56957 10.3001 7.37957 10.3701 7.18957 10.3701C6.99957 10.3701 6.79957 10.3001 6.65957 10.1501L5.90957 9.40006C5.60957 9.11006 5.60957 8.63006 5.90957 8.34006C6.19957 8.05006 6.66957 8.05006 6.96957 8.34006L7.18957 8.56006L8.90957 6.84006C9.19957 6.55006 9.66957 6.55006 9.96957 6.84006C10.2596 7.13006 10.2596 7.61006 9.96957 7.90006Z" fill="currentColor"/><path d="M18.3096 15.8701C18.3096 16.2801 17.9796 16.6201 17.5596 16.6201H12.3096C11.8996 16.6201 11.5596 16.2801 11.5596 15.8701C11.5596 15.4601 11.8996 15.1201 12.3096 15.1201H17.5596C17.9796 15.1201 18.3096 15.4601 18.3096 15.8701Z" fill="currentColor"/><path d="M9.96957 14.9001L7.71957 17.1501C7.56957 17.3001 7.37957 17.3701 7.18957 17.3701C6.99957 17.3701 6.79957 17.3001 6.65957 17.1501L5.90957 16.4001C5.60957 16.1101 5.60957 15.6301 5.90957 15.3401C6.19957 15.0501 6.66957 15.0501 6.96957 15.3401L7.18957 15.5601L8.90957 13.8401C9.19957 13.5501 9.66957 13.5501 9.96957 13.8401C10.2596 14.1301 10.2596 14.6101 9.96957 14.9001Z" fill="currentColor"/></svg></span>
+      <h3>ondetour-eval</h3>
+      <p class="small">Eval hồi quy cho 3 prompt AI tạo lịch trình: 155 tình huống (94 golden, 61 edge case gồm prompt injection, 8 ngôn ngữ), CI chặn khi dưới 98% đúng JSON Schema.</p>
+      <p class="result">Bắt được 4 lỗi đang chạy trên production; prompt v3 nâng tỷ lệ hợp lệ <b>87,7% → 99,4%</b>.</p>
+      <div class="links"><a href="https://github.com/hoapt002/ondetour-eval">GitHub ↗</a></div>
+    </section>
+
+    <section class="card mint proj">
+      <span class="badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 9.08V6.25C9.59 6.25 9.25 5.91 9.25 5.5V3.25H7C2.59 3.25 1.25 4.59 1.25 9V9.5C1.25 9.91 1.59 10.25 2 10.25C2.96 10.25 3.75 11.04 3.75 12C3.75 12.96 2.96 13.75 2 13.75C1.59 13.75 1.25 14.09 1.25 14.5V15C1.25 19.41 2.59 20.75 7 20.75H9.25V18.5C9.25 18.09 9.59 17.75 10 17.75V14.92C9.59 14.92 9.25 14.58 9.25 14.17V9.83C9.25 9.42 9.59 9.08 10 9.08Z" fill="currentColor"/><path opacity="0.4" d="M20.25 12.5C20.25 13.46 21.04 14.25 22 14.25C22.41 14.25 22.75 14.59 22.75 15C22.75 19.41 21.41 20.75 17 20.75H10.75V18.5C10.75 18.09 10.41 17.75 10 17.75V14.92C10.41 14.92 10.75 14.58 10.75 14.17V9.83C10.75 9.42 10.41 9.08 10 9.08V6.25C10.41 6.25 10.75 5.91 10.75 5.5V3.25H17C21.41 3.25 22.75 4.59 22.75 9V10C22.75 10.41 22.41 10.75 22 10.75C21.04 10.75 20.25 11.54 20.25 12.5Z" fill="currentColor"/></svg></span>
+      <h3>HubSpot AI Ticket Triage</h3>
+      <p class="small">Ticket vào qua webhook, LLM gán danh mục, độ ưu tiên, trích thông tin khách và tạo ticket trên HubSpot; ca rủi ro chuyển người duyệt. Giữ 10% xử lý tay làm baseline đo hiệu quả.</p>
+      <p class="result">Chạy thử: <b>2,8 s</b> trung vị, <b>$0,0016</b>/ticket, 6/9 ticket không cần người.</p>
+      <div class="links"><a href="https://github.com/hoapt002/hubspot-ai-ticket-triage">GitHub ↗</a></div>
+    </section>
+
+    <section class="card cream span-2 row-2">
+      <h2>Kinh nghiệm</h2>
+      <div class="job">
+        <div class="job-head"><h3>AI Engineer · Công ty phần mềm SaaS B2B</h3><span class="when">07/2025 – nay</span></div>
+        <ul class="small">
+          <li>Chatbot RAG nhiều lượt (FastAPI, LangGraph, PostgreSQL + pgvector) cho 12 khách hàng doanh nghiệp; Faithfulness 0,90, Answer Relevance 0,85 (RAGAS).</li>
+          <li>Định tuyến model qua LLM Gateway, giám sát bằng Langfuse: P95 dưới 5 giây, giảm 25% chi phí mỗi truy vấn sau A/B test 2 tuần.</li>
+          <li>Workflow API/Webhook phân loại ticket, tạo phiếu CRM: giảm 60% thời gian xử lý tay của đội CSKH 8 người.</li>
+          <li>CI/CD chạy eval hồi quy trước mỗi lần đổi prompt; cảnh báo khi Faithfulness giảm quá 3 điểm %.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><h3>Data Analyst Intern · Công ty thương mại điện tử</h3><span class="when">01/2025 – 06/2025</span></div>
+        <ul class="small">
+          <li>Pipeline SQL/pandas thay 4 file Excel thủ công; dashboard retention và conversion trên Metabase cho 3 phòng ban.</li>
+          <li>Mô hình dự đoán khách rời bỏ (XGBoost, F1 0,78) để lọc danh sách ưu đãi giữ chân.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card butter contact">
+      <h2>Cùng làm nhé!</h2>
+      <p class="muted small">Mình đang ứng tuyển Chương trình Đào tạo Nhân tài AI Thực chiến 2026.</p>
+      <a href="mailto:hoapt002@gmail.com">hoapt002@gmail.com</a>
+      <a href="tel:+84984050802">0984 050 802</a>
+      <a href="https://github.com/hoapt002">github.com/hoapt002</a>
+      <p class="muted small" style="margin-top:8px">Hà Nội, Việt Nam</p>
+    </section>
+
+
+    <section class="card lilac">
+      <h2>Chứng chỉ</h2>
+      <ul class="small">
+        <li>Machine Learning Specialization · DeepLearning.AI (2024)</li>
+        <li>CS50P · HarvardX (2024)</li>
+        <li>Generative AI with LLMs · DeepLearning.AI/AWS (2025)</li>
+      </ul>
+    </section>
+
+    <section class="card sky span-3">
+      <div class="edu">
+        <div>
+          <h2>Học vấn</h2>
+          <h3>Đại học Kinh tế Quốc dân (NEU)</h3>
+          <p class="muted small">Cử nhân ngành Bất động sản · GPA 3,52/4 · Tốt nghiệp 2025</p>
+        </div>
+        <p class="small">Đề tài chuyên ngành: mô hình gợi ý bất động sản theo nhu cầu khách hàng (vị trí, ngân sách, tiện ích), chấm điểm độ phù hợp bằng content-based filtering. Môn liên quan: Kinh tế lượng, Thống kê kinh doanh, Phân tích dữ liệu.</p>
+      </div>
+    </section>
+  </div>
+  <footer>© 2026 Phan Thị Hoà · khung thẻ từ <a href="https://github.com/Ladvace/astro-bento-portfolio">astro-bento-portfolio</a> (MIT)</footer>
+</main>
+
+<script>
+// Nine-slice scalloped frame, adapted from Ladvace/astro-bento-portfolio (MIT) – src/lib/nine-slice.ts.
+(function () {
+  const PATH = "M271.687 367.378C271.687 382.776 259.204 395.259 243.806 395.26C239.14 395.26 234.742 394.112 230.877 392.086C230.244 391.753 229.485 391.753 228.851 392.086C224.987 394.112 220.589 395.26 215.923 395.26C205.303 395.26 196.069 389.321 191.361 380.584C190.997 379.908 190.302 379.465 189.534 379.465L89.1529 379.465C88.3848 379.465 87.6899 379.908 87.3256 380.584C82.6177 389.322 73.3831 395.26 62.7627 395.26C58.097 395.26 53.6996 394.112 49.8355 392.086C49.2016 391.753 48.4429 391.753 47.809 392.086C43.9447 394.112 39.5468 395.26 34.8808 395.26C19.4825 395.26 6.99924 382.776 6.99901 367.378C6.99901 362.712 8.14614 358.315 10.1721 354.451C10.5045 353.817 10.5045 353.058 10.1721 352.424C8.14636 348.561 6.99908 344.163 6.99901 339.498C6.99911 328.877 12.9386 319.642 21.6772 314.935C22.3535 314.571 22.7969 313.876 22.7969 313.108L22.7969 89.1531C22.7969 88.3849 22.3536 87.69 21.6772 87.3256C12.9384 82.6183 6.99902 73.3833 6.99902 62.7617C6.99903 58.096 8.14605 53.6986 10.1721 49.8344C10.5045 49.2005 10.5045 48.442 10.1721 47.8081C8.14624 43.9442 6.99907 39.5472 6.99902 34.8818C6.99902 19.4833 19.4823 7.00004 34.8809 6.99999C39.5468 7.00005 43.9447 8.14678 47.809 10.173C48.443 10.5054 49.2016 10.5054 49.8355 10.173C53.6996 8.14699 58.0971 7.00007 62.7627 6.99999C73.3836 6.99999 82.618 12.9385 87.3256 21.6764C87.69 22.3526 88.3848 22.7959 89.153 22.7959L189.534 22.7959C190.302 22.7959 190.997 22.3527 191.361 21.6764C196.069 12.9388 205.302 7.00002 215.923 7C220.589 7.00007 224.987 8.14688 228.851 10.173C229.485 10.5054 230.244 10.5054 230.877 10.173C234.742 8.14693 239.14 7 243.806 7C259.204 7.00034 271.687 19.4835 271.687 34.8818C271.687 39.5469 270.541 43.9443 268.515 47.8082C268.183 48.442 268.183 49.2005 268.515 49.8344C270.541 53.6984 271.687 58.0963 271.687 62.7617C271.687 73.3833 265.747 82.6174 257.008 87.3247C256.332 87.689 255.889 88.3839 255.889 89.1521L255.889 313.108C255.889 313.876 256.332 314.571 257.008 314.935C265.747 319.642 271.687 328.876 271.687 339.498C271.687 344.163 270.541 348.561 268.515 352.424C268.183 353.058 268.183 353.817 268.515 354.451C270.541 358.315 271.687 362.713 271.687 367.378Z";
+  const BASE = 90, BORDER = 3, SLICE = 40, s = SLICE / BASE;
+  const w = ((BASE * 2 + (189.534 - 89.153)) * s).toFixed(3);
+  const h = ((BASE * 2 + (313.108 - 89.152)) * s).toFixed(3);
+  const tx = (BASE - 89.153).toFixed(3), ty = (BASE - 89.152).toFixed(3);
+  const css = getComputedStyle(document.documentElement);
+  const cache = {};
+  function uri(fill, stroke) {
+    const key = fill + stroke;
+    if (!cache[key]) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+        `<g transform="scale(${s}) translate(${tx} ${ty})">` +
+        `<path d="${PATH}" fill="none" stroke="${stroke}" stroke-width="${BORDER * 2 / s}" stroke-linejoin="round"/>` +
+        `<path d="${PATH}" fill="${fill}"/></g></svg>`;
+      cache[key] = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    }
+    return cache[key];
+  }
+  document.querySelectorAll('.card').forEach(card => {
+    const cs = getComputedStyle(card);
+    const fill = cs.getPropertyValue('--fill').trim(), stroke = cs.getPropertyValue('--stroke').trim();
+    card.style.setProperty('--ns-image', uri(fill, stroke));
+    card.style.setProperty('--ns-slice', SLICE);
+    card.style.setProperty('--ns-border', SLICE + 'px');
+  });
+  document.documentElement.classList.add('ns');
+})();
+</script>
+</body>
+</html>
