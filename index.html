@@ -200,7 +200,7 @@
     background: linear-gradient(125deg, #ffeef4 0%, #f3edff 52%, #e6f2ff 100%); padding: 56px; }
   .tile-wide .obj { width: 100%; max-width: 340px; margin: 0 auto; }
   .tile-half .obj { width: 232px; margin: -18px 0 12px -16px; }
-  .tile-half .links { margin-top: auto; padding-top: 18px; }
+  .tile-half .links { margin-top: auto; padding-top: 14px; }
   .big { margin-top: 18px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
   .big b { font-size: clamp(44px, 5.6vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -.04em; white-space: nowrap;
     background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
@@ -241,6 +241,30 @@
   .row .v { color: var(--ink-3); text-wrap: pretty; }
   .row .v + .v { margin-top: 8px; }
   .band { background: var(--band); }
+
+  /* ---------- case study rows ---------- */
+  .kicker { font-size: 14px; font-weight: 500; color: var(--ink-2); margin-bottom: 6px; }
+  .case { margin: 22px 0 0; display: grid; gap: 14px; }
+  .case > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
+  .case dt { font-size: 14px; font-weight: 600; color: var(--ink); padding-top: 2px; }
+  .case dd { margin: 0; color: var(--ink-3); text-wrap: pretty; }
+  .tile-half .case > div { grid-template-columns: 1fr; gap: 2px; }
+  .stack { margin-top: 18px; font-size: 14px; color: var(--ink-2); }
+  .dark .case { max-width: 560px; }
+  .dark .case dt { color: var(--ink-on-dark); }
+  .dark .case dd { color: var(--ink-2-on-dark); }
+  .about { display: grid; gap: 56px; }
+  .statement { max-width: 900px; font-size: clamp(22px, 3vw, 32px); line-height: 1.3; font-weight: 600; letter-spacing: -.02em; text-wrap: pretty; }
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .principles > div { border-top: 1px solid var(--hair); padding-top: 20px; }
+  .principles h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+  .principles p { margin-top: 8px; color: var(--ink-2); text-wrap: pretty; }
+  @media (max-width: 860px) {
+    .case > div { grid-template-columns: 1fr; gap: 2px; }
+    .principles { grid-template-columns: 1fr; gap: 0; }
+    .principles > div { padding: 20px 0; }
+    .about { gap: 32px; }
+  }
 
   /* ---------- contact ---------- */
   .contact { text-align: center; padding-bottom: 96px; position: relative; isolation: isolate; overflow: hidden; }
@@ -314,9 +338,8 @@
     </a>
     <div class="nav-links">
       <a href="#projects">Dự án</a>
-      <a href="#work">Công việc</a>
-      <a href="#experience">Kinh nghiệm</a>
-      <a href="#skills">Kỹ năng</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#journey">Hành trình</a>
       <a href="#contact">Liên hệ</a>
     </div>
     <a class="pill pill-dark pill-sm" href="phan_thi_hoa_cv.pdf" download>Tải CV</a>
@@ -342,28 +365,23 @@
   </div>
 </header>
 
-<div class="wrap">
-  <div class="stats reveal">
-    <div class="stat"><b class="num" data-to="20000">20.000</b><span>người dùng Ondetour trên iOS và Android</span></div>
-    <div class="stat"><b class="num" data-to="12">12</b><span>doanh nghiệp đang dùng chatbot RAG</span></div>
-    <div class="stat"><b class="num"><span data-to="99.4" data-dec="1">99,4</span>%</b><span>đầu ra AI đúng JSON Schema</span></div>
-    <div class="stat"><b class="num">−<span data-to="60">60</span>%</b><span>thời gian xử lý thủ công của đội CSKH</span></div>
-  </div>
-</div>
-
 <section id="projects">
   <div class="wrap">
     <div class="head reveal">
-      <h2>Dự án cá nhân.</h2>
-      <p>Ba sản phẩm mình tự xây, đều có số đo và mã nguồn để kiểm chứng.</p>
+      <h2>Dự án tiêu biểu.</h2>
+      <p>Bốn việc mình đã làm, kể theo cùng một cách: bài toán, phần mình làm, và kết quả đo được.</p>
     </div>
     <div class="tiles">
 
       <article class="tile tile-wide reveal">
         <div>
+          <p class="kicker">Sản phẩm · Đồng sáng lập · 03/2024 – nay</p>
           <h3>Ondetour</h3>
-          <p class="role">Đồng sáng lập · Mobile &amp; AI Developer · 03/2024 – nay</p>
-          <p class="desc">Ứng dụng hỗ trợ người dùng lên lịch trình du lịch cá nhân hóa bằng AI, được phát triển với Flutter, FastAPI, Firebase và Claude API. Có mặt trên cả iOS và Android với 20.000 người dùng.</p>
+          <dl class="case">
+            <div><dt>Bài toán</dt><dd>Lên một lịch trình du lịch hợp với từng người, từng nhóm bạn mất nhiều thời gian tra cứu và sắp xếp.</dd></div>
+            <div><dt>Mình đã làm</dt><dd>Phát triển ứng dụng iOS và Android bằng Flutter, backend FastAPI và Firebase; dùng Claude API với structured output để tạo lịch trình, và lấy hành vi chấp nhận hay chỉnh sửa gợi ý của người dùng làm vòng phản hồi để cải thiện prompt.</dd></div>
+            <div><dt>Kết quả</dt><dd>20.000 người dùng trên cả hai nền tảng.</dd></div>
+          </dl>
           <div class="facts">
             <div><b class="num">65%</b><span>hoàn thành lịch trình</span></div>
             <div><b class="num">25%</b><span>quay lại sau 7 ngày</span></div>
@@ -381,17 +399,29 @@
 
       <article class="tile tile-half reveal">
         <img class="obj" src="assets/obj-eval.webp" width="720" height="720" alt="" loading="lazy">
+        <p class="kicker">Mã nguồn mở · Đánh giá LLM</p>
         <h3>ondetour-eval</h3>
-        <div class="big"><b class="num">99,4%</b><span>đầu ra hợp lệ, tăng từ 87,7% sau khi phát hiện 4 lỗi trên production</span></div>
-        <p class="desc">Bộ công cụ đánh giá chất lượng đầu ra của AI khi tạo lịch trình du lịch, gồm 155 tình huống kiểm thử trên 3 prompt, bao gồm các trường hợp đặc biệt, prompt injection và 8 ngôn ngữ. Kiểm thử tự động trên CI đảm bảo tỷ lệ đúng JSON Schema tối thiểu 98%.</p>
+        <div class="big"><b class="num">99,4%</b><span>đầu ra đúng JSON Schema, tăng từ 87,7%</span></div>
+        <dl class="case">
+          <div><dt>Bài toán</dt><dd>Mỗi lần sửa prompt tạo lịch trình, đầu ra có thể hỏng mà không ai biết cho tới khi người dùng gặp lỗi.</dd></div>
+          <div><dt>Mình đã làm</dt><dd>Xây bộ kiểm thử hồi quy 155 tình huống cho 3 prompt, gồm cả trường hợp đặc biệt, prompt injection và 8 ngôn ngữ; chạy tự động trên CI và chặn thay đổi khi tỷ lệ hợp lệ dưới 98%.</dd></div>
+          <div><dt>Kết quả</dt><dd>Phát hiện 4 lỗi đang tồn tại trên production và đưa tỷ lệ đầu ra hợp lệ lên 99,4%.</dd></div>
+        </dl>
+        <p class="stack">Python · JSON Schema · GitHub Actions</p>
         <div class="links"><a class="more ext" href="https://github.com/hoapt002/ondetour-eval" target="_blank" rel="noopener">Xem trên GitHub</a></div>
       </article>
 
       <article class="tile tile-half reveal" style="--d:90ms">
         <img class="obj" src="assets/obj-ticket.webp" width="720" height="720" alt="" loading="lazy">
+        <p class="kicker">Mã nguồn mở · Tự động hoá CSKH</p>
         <h3>HubSpot AI Ticket Triage</h3>
-        <div class="big"><b class="num">2,8 giây</b><span>thời gian xử lý trung vị, chi phí 0,0016 USD mỗi ticket</span></div>
-        <p class="desc">Workflow tự động phân loại yêu cầu hỗ trợ khách hàng bằng LLM, xác định mức độ ưu tiên, trích xuất thông tin và tạo ticket trên HubSpot. Trường hợp có rủi ro được chuyển cho nhân viên kiểm tra; 10% yêu cầu vẫn xử lý thủ công để đối chiếu hiệu quả. Thử nghiệm: 6/9 ticket không cần can thiệp thủ công.</p>
+        <div class="big"><b class="num">2,8 giây</b><span>xử lý một ticket (trung vị), chi phí 0,0016 USD</span></div>
+        <dl class="case">
+          <div><dt>Bài toán</dt><dd>Phân loại và nhập yêu cầu hỗ trợ bằng tay vừa chậm vừa lặp lại, nhưng giao hết cho AI thì rủi ro ở các ca nhạy cảm.</dd></div>
+          <div><dt>Mình đã làm</dt><dd>Dịch vụ nhận webhook, dùng LLM structured output để gán danh mục, mức ưu tiên và trích thông tin khách hàng, rồi tạo ticket trên HubSpot. Ca ưu tiên cao, nhạy cảm hoặc độ tin cậy thấp được chuyển cho người duyệt; 10% yêu cầu vẫn xử lý tay để làm mốc so sánh.</dd></div>
+          <div><dt>Kết quả</dt><dd>Chạy thử end-to-end: 6/9 ticket không cần người can thiệp, không bị prompt injection.</dd></div>
+        </dl>
+        <p class="stack">Python · PostgreSQL · Docker · HubSpot API</p>
         <div class="links"><a class="more ext" href="https://github.com/hoapt002/hubspot-ai-ticket-triage" target="_blank" rel="noopener">Xem trên GitHub</a></div>
       </article>
 
@@ -403,9 +433,12 @@
   <div class="wrap">
     <div class="grid">
       <div class="reveal">
-        <p class="eyebrow">Công việc hiện tại · AI Engineer · SaaS B2B</p>
+        <p class="eyebrow">Dự án tại công ty · AI Engineer · 07/2025 – nay</p>
         <h2>Chatbot RAG cho <em>12 doanh nghiệp.</em></h2>
-        <p class="desc">Từ 07/2025, mình phát triển chatbot hội thoại nhiều lượt trên nền tảng chăm sóc khách hàng, và theo dõi chất lượng câu trả lời sau mỗi lần đổi prompt.</p>
+        <dl class="case">
+          <div><dt>Bài toán</dt><dd>Khách hàng của một nền tảng chăm sóc khách hàng SaaS B2B cần chatbot trả lời đúng theo tài liệu riêng của họ, nhanh và với chi phí kiểm soát được.</dd></div>
+          <div><dt>Mình đã làm</dt><dd>Xây chatbot hội thoại nhiều lượt bằng FastAPI, LangGraph và PostgreSQL (pgvector); điều phối model qua LLM Gateway, theo dõi bằng Langfuse; đưa bộ đánh giá hồi quy vào CI/CD để cảnh báo khi Faithfulness giảm quá 3 điểm phần trăm.</dd></div>
+        </dl>
       </div>
       <div class="obj reveal" style="--d:120ms"><img src="assets/obj-chat.webp" width="720" height="720" alt="" loading="lazy"></div>
     </div>
@@ -418,51 +451,42 @@
   </div>
 </section>
 
-<section id="experience">
+<section id="about">
   <div class="wrap">
-    <div class="head reveal"><h2>Kinh nghiệm làm việc.</h2></div>
-    <div class="rows">
-      <div class="row reveal">
-        <div class="k">07/2025 – nay<small>Công ty phần mềm SaaS B2B<br>Nền tảng chăm sóc khách hàng</small></div>
-        <div>
-          <h3>AI Engineer</h3>
-          <ul class="pts">
-            <li>Phát triển chatbot RAG hỗ trợ hội thoại nhiều lượt cho 12 khách hàng doanh nghiệp bằng FastAPI, LangGraph và PostgreSQL (pgvector). Kết quả đánh giá bằng RAGAS đạt Faithfulness 0,90 và Answer Relevance 0,85.</li>
-            <li>Tích hợp LLM Gateway để điều phối model và sử dụng Langfuse để theo dõi hiệu năng. Duy trì độ trễ P95 dưới 5 giây và giảm 25% chi phí mỗi truy vấn sau hai tuần A/B testing.</li>
-            <li>Xây dựng workflow tự động phân loại yêu cầu hỗ trợ và tạo ticket trên CRM, giúp đội ngũ CSKH gồm 8 người giảm 60% thời gian xử lý thủ công.</li>
-            <li>Tích hợp kiểm thử hồi quy vào CI/CD để đánh giá chất lượng sau mỗi lần cập nhật prompt, tự động cảnh báo khi chỉ số Faithfulness giảm quá 3 điểm phần trăm.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="row reveal">
-        <div class="k">01/2025 – 06/2025<small>Công ty thương mại điện tử<br>Bán lẻ trực tuyến</small></div>
-        <div>
-          <h3>Data Analyst Intern</h3>
-          <ul class="pts">
-            <li>Sử dụng SQL và pandas để tự động hóa quy trình xử lý dữ liệu, thay thế 4 file Excel thủ công. Xây dựng dashboard theo dõi tỷ lệ giữ chân và chuyển đổi khách hàng trên Metabase cho 3 phòng ban.</li>
-            <li>Xây dựng mô hình dự đoán khả năng khách hàng rời bỏ bằng XGBoost (F1-score đạt 0,78), hỗ trợ xác định nhóm khách hàng cần triển khai chương trình giữ chân.</li>
-          </ul>
-        </div>
+    <div class="head reveal"><h2>Giới thiệu.</h2></div>
+    <div class="about">
+      <p class="statement reveal">Mình học Bất động sản tại Đại học Kinh tế Quốc dân, tự học lập trình và machine learning, rồi đi từ phân tích dữ liệu sang xây sản phẩm AI. Điều mình thích nhất là đưa một mô hình ngôn ngữ vào sản phẩm thật và chứng minh bằng số liệu rằng nó chạy đúng.</p>
+      <div class="principles">
+        <div class="reveal"><h3>Đo trước, tin sau</h3><p>Mỗi thay đổi prompt đều đi qua bộ kiểm thử hồi quy trên CI trước khi tới người dùng.</p></div>
+        <div class="reveal" style="--d:80ms"><h3>Giữ con người ở chỗ rủi ro</h3><p>Ca nhạy cảm hoặc AI kém chắc chắn thì chuyển cho người duyệt, và luôn có mốc xử lý tay để so sánh.</p></div>
+        <div class="reveal" style="--d:160ms"><h3>Sản phẩm trước, mô hình sau</h3><p>Hành vi thật của người dùng, như chấp nhận hay sửa gợi ý, là thước đo để cải thiện AI.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="skills">
+<section class="band" id="journey">
   <div class="wrap">
-    <div class="head reveal"><h2>Kỹ năng và học vấn.</h2></div>
+    <div class="head reveal"><h2>Hành trình.</h2></div>
     <div class="rows">
-      <div class="row reveal"><div class="k">Ngôn ngữ lập trình</div><p class="v">Python, SQL, Dart/Flutter, JavaScript</p></div>
-      <div class="row reveal"><div class="k">LLM &amp; RAG</div><p class="v">Structured Output, RAG, LangGraph, pgvector, Guardrails, Prompt Engineering</p></div>
-      <div class="row reveal"><div class="k">Đánh giá &amp; triển khai</div><p class="v">RAGAS, Langfuse, LLM Gateway, Prompt Regression, FastAPI, Docker, GitHub Actions</p></div>
-      <div class="row reveal"><div class="k">Dữ liệu &amp; sản phẩm</div><p class="v">pandas, scikit-learn, Metabase, A/B Testing, Retention Analysis</p></div>
       <div class="row reveal">
-        <div class="k">Học vấn<small>Tốt nghiệp năm 2025</small></div>
-        <div>
-          <h3>Đại học Kinh tế Quốc dân (NEU)</h3>
-          <p class="sub">Cử nhân ngành Bất động sản · GPA 3,52/4</p>
-          <p class="v" style="margin-top:12px">Đề tài chuyên ngành: xây dựng mô hình gợi ý bất động sản dựa trên nhu cầu của khách hàng về vị trí, ngân sách và tiện ích, sử dụng phương pháp Content-based Filtering.</p>
-        </div>
+        <div class="k">07/2025 – nay</div>
+        <div><h3>AI Engineer</h3><p class="sub">Công ty phần mềm SaaS B2B · nền tảng chăm sóc khách hàng</p>
+          <p class="v" style="margin-top:10px">Chatbot RAG cho 12 doanh nghiệp, và workflow tự động phân loại ticket giúp đội CSKH 8 người giảm 60% thời gian xử lý thủ công.</p></div>
+      </div>
+      <div class="row reveal">
+        <div class="k">01/2025 – 06/2025</div>
+        <div><h3>Data Analyst Intern</h3><p class="sub">Công ty thương mại điện tử · bán lẻ trực tuyến</p>
+          <p class="v" style="margin-top:10px">Pipeline SQL và pandas thay 4 file Excel thủ công, dashboard Metabase cho 3 phòng ban, và mô hình dự đoán khách hàng rời bỏ bằng XGBoost (F1 0,78).</p></div>
+      </div>
+      <div class="row reveal">
+        <div class="k">03/2024 – nay</div>
+        <div><h3>Đồng sáng lập Ondetour</h3><p class="sub">Mobile &amp; AI Developer</p></div>
+      </div>
+      <div class="row reveal">
+        <div class="k">2025</div>
+        <div><h3>Cử nhân, Đại học Kinh tế Quốc dân (NEU)</h3><p class="sub">Ngành Bất động sản · GPA 3,52/4</p>
+          <p class="v" style="margin-top:10px">Đề tài chuyên ngành: mô hình gợi ý bất động sản theo nhu cầu khách hàng về vị trí, ngân sách và tiện ích, dùng Content-based Filtering.</p></div>
       </div>
       <div class="row reveal">
         <div class="k">Chứng chỉ</div>
@@ -470,6 +494,15 @@
           <p class="v">Machine Learning Specialization – DeepLearning.AI (2024)</p>
           <p class="v">CS50P: Introduction to Programming with Python – HarvardX (2024)</p>
           <p class="v">Generative AI with LLMs – DeepLearning.AI/AWS (2025)</p>
+        </div>
+      </div>
+      <div class="row reveal">
+        <div class="k">Công cụ mình dùng</div>
+        <div>
+          <p class="v">Python, SQL, Dart/Flutter, JavaScript</p>
+          <p class="v">RAG, LangGraph, pgvector, structured output, guardrails, prompt engineering</p>
+          <p class="v">RAGAS, Langfuse, LLM Gateway, FastAPI, Docker, GitHub Actions</p>
+          <p class="v">pandas, scikit-learn, Metabase, A/B testing</p>
         </div>
       </div>
     </div>
